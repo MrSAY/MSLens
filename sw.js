@@ -1,7 +1,7 @@
-const nameCache='lens-static-v3:'+new URL('./',self.location).pathname,home=new URL('./',self.location).href;
+const nameCache='lens-static-v4:'+new URL('./',self.location).pathname,home=new URL('./',self.location).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const res=await fetch(home,{cache:'no-store',credentials:'same-origin'});
- if(!res.ok||res.redirected||!(await res.clone().text()).includes('lens-shell-v3'))throw Error('Uygulama alınamadı');
+ if(!res.ok||res.redirected||!(await res.clone().text()).includes('lens-shell-v4'))throw Error('Uygulama alınamadı');
  const c=await caches.open(nameCache);
  await c.put(home,res);
  await Promise.allSettled(['manifest.webmanifest','lens.svg'].map(x=>c.add(x)));
